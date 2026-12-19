@@ -1,0 +1,7 @@
+{
+  "letter": "A little piece of summer for you.\n\nWith love",
+  "memories": [
+    {"image":"postcard.jpg","caption":"First light"},
+    {"image":"poster.jpg","video":"movie.mp4","caption":"Together","layout":"wide"}
+  ]
+}

@@ -1,0 +1,6 @@
+private/
+sealed/
+.env*
+.vercel/
+node_modules/
+.DS_Store
