@@ -1,10 +1,12 @@
-# PetalLetter 🌙
+# PetalLetter
 
 [Open the bouquet](https://adam-zs.github.io/PetalLetter/) · [Download a release](https://github.com/Adam-ZS/PetalLetter/releases/latest) · [Contribute](CONTRIBUTING.md)
 
-A little garden you can send in a message. Look closely at a lily and you'll see the word `lily` running across each petal. Tap the bouquet to unfold a note.
+Send someone a bouquet built from thousands of tiny letters. Drag to turn the flowers, tap for sparks, then scroll through the petals to uncover a beating heart and a typewritten message.
 
-![A moonlit arrangement of lilies and roses](preview.jpg)
+![A rotating arrangement of lilies and roses](preview.jpg)
+
+<p align="center"><img src="docs/motion.webp" width="280" alt="Animation of the bouquet blooming, turning and becoming a heart"></p>
 
 ## Make one for someone
 
@@ -16,7 +18,7 @@ A little garden you can send in a message. Look closely at a lily and you'll see
 ```js
 const message = `Hey you,
 
-I still owe you flowers from last Tuesday. ♡`;
+I still owe you flowers from last Tuesday.`;
 const music = "";
 ```
 
@@ -26,15 +28,17 @@ For music, put an audio file you can share beside the HTML and set `music` to it
 
 ## Inside the card
 
-<img src="docs/garden.png" width="31%" alt="Bouquet on a phone"> <img src="docs/letter.png" width="31%" alt="Opened paper note"> <img src="docs/detail.jpg" width="31%" alt="Close view of the text inside the petals">
+<img src="docs/garden.png" width="31%" alt="Bouquet on a phone"> <img src="docs/letter.png" width="31%" alt="Typewritten note"> <img src="docs/detail.jpg" width="31%" alt="Close view of the text inside the petals">
 
 | File | What to change |
 | --- | --- |
 | note.js | Message and optional audio |
-| index.html | Heading, colors, motion and social preview |
+| index.html | Heading and social preview |
+| style.css | Colors, layout and transitions |
+| page.js | Scroll, drag, audio and typewriter controls |
 | garden.js | Flower positions, words, petals and ribbon |
 
-The canvas uses a 400 × 500 drawing grid at triple resolution. Each petal clips a repeating line of type to a curved path. A seeded generator keeps the arrangement consistent across visits. Reduced motion shows the letter immediately. No build step, analytics or remote fonts.
+The renderer samples curved petals, leaves and ribbon in 3D. Each frame projects those points onto a 176 × 170 character grid. A depth buffer chooses the closest surface at each cell, then a glyph atlas supplies the letters and their colors. A seeded generator keeps the arrangement consistent across visits. Reduced motion shows the letter immediately. No build step, analytics or remote fonts.
 
 ## Inspiration
 

@@ -7,7 +7,7 @@ Open index.html directly or run `python3 -m http.server 8000` in the folder. Kee
 Before opening a pull request
 
 - Try 320px and 390px widths, a landscape screen and desktop.
-- Open and close the letter twice. Check keyboard navigation and reduced motion.
+- Drag the bouquet, scroll to the letter, and return to the flowers. Check keyboard navigation and reduced motion.
 - Test silent mode and an optional local audio file. Leave the public demo silent.
 - Attach before and after screenshots for visual changes. Use fictional text and remove personal media.
 

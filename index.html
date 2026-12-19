@@ -1,43 +1,45 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Some flowers for you</title>
-<meta property="og:title" content="Some flowers for you">
-<meta property="og:description" content="Tap to open your bouquet">
+<meta name="theme-color" content="#070307">
+<title>flowers for you</title>
+<meta property="og:title" content="flowers for you">
+<meta property="og:description" content="a little garden, in letters">
 <meta property="og:image" content="https://adam-zs.github.io/PetalLetter/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-*{box-sizing:border-box}
-body{margin:0;color:#fff2dc;background:radial-gradient(ellipse at 50% 40%,#422744,#170f24 54%,#0b0915 85%);font:15px 'Courier New',monospace;text-align:center}
-main{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(22px,env(safe-area-inset-top)) 0 max(24px,env(safe-area-inset-bottom));overflow:hidden}
-canvas{width:min(100%,58vh,540px);width:min(100%,58svh,540px);height:auto;z-index:1;cursor:pointer;animation:sway 7s ease-in-out infinite alternate;transform-origin:50% 82%}
-h1{font:italic clamp(32px,5vh,52px) Georgia,serif;letter-spacing:-.04em;margin:10px 0 0}
-small{color:#f6c5bd;letter-spacing:4px;font-size:10px}
-button{color:#341927;background:#ffdbcd;border:1px solid #fff1de;border-radius:50px;padding:15px 27px;cursor:pointer;font: bold 14px 'Courier New',monospace;box-shadow:0 0 36px #ff849427;z-index:3}
-button:active{transform:scale(.97)}
-#sound{position:absolute;z-index:6;top:max(12px,env(safe-area-inset-top));right:12px;padding:10px;background:#211528;color:#ffdfce;border-color:#ffffff33}
-article{position:absolute;z-index:5;inset:0;background:#0f09189e;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-section{width:min(90%,415px);background:#fff2dd;color:#472335;box-shadow:0 18px 65px #09031099,inset 0 0 0 7px #fff2dd,inset 0 0 0 8px #ab62634d;padding:26px 25px 20px;max-height:92%;overflow:auto}
-p{white-space:pre-wrap;text-align:left;line-height:1.38;font-size:clamp(14px,1.86svh,16px)}
-section button{box-shadow:none;background:none;color:#8b354c;border-color:#d8afa4}
-b{font:26px Georgia;color:#af495b}
-[hidden]{display:none}
-i{position:absolute;top:-5%;background:#ffb3be;border-radius:90% 5% 80% 5%;animation:fall linear infinite;pointer-events:none}
-@keyframes sway{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
-@keyframes fall{to{transform:translate(58px,112vh) rotate(460deg)}}
-@media(prefers-reduced-motion:reduce){canvas,i{animation:none}}
-</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="dust" aria-hidden="true"></div>
+<div id="progress"></div>
+<header>
+<button id="again" aria-label="Back to the start">petalletter</button>
+<button id="sound" hidden><span class="bars"><i></i><i></i><i></i><i></i></span><span id="state">sound off</span></button>
+</header>
 <main>
-<small>A LITTLE SOMETHING</small>
-<h1>For you, with love</h1>
-<canvas width="1200" height="1500" aria-label="Pink lilies, roses and cherry blossoms tied with a satin bow under the moon"></canvas>
-<button id="openNote">Read my note</button>
-<article hidden><section><p><span></span><span style="visibility:hidden" aria-hidden="true"></span></p><button id="closeNote">Back to the flowers</button></section></article>
-<button hidden id="sound" aria-label="Toggle music">Play</button>
+<div id="hero">
+<section id="stage">
+<h1>flowers <em>for you</em></h1>
+<canvas id="flowers" aria-label="An ASCII bouquet. Swipe sideways to turn it."></canvas>
+<div id="actions">
+<form hidden></form>
+<button id="next" hidden>scroll to read <span>↓</span></button>
+</div>
+</section>
+</div>
+<div id="story" hidden>
+<section id="letter">
+<div><p id="words"><span></span><span aria-hidden="true"></span></p>
+<button id="replay">back to the flowers ↑</button></div>
+</section>
+</div>
 </main>
-<script src="note.js"></script>
 <script src="garden.js"></script>
+<script src="note.js"></script>
+<script src="page.js"></script>
+</body>
 </html>
